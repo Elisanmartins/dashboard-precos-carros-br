@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preços de Carros Zero km Brasil 2026 — Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f5f5f4;
+      color: #1a1a19;
+      line-height: 1.6;
+    }
+
+    body.dark-mode {
+      background: #0f0f0e;
+      color: #ffffff;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1D9E75 0%, #0F6E56 100%);
+      color: white;
+      padding: 2rem 1rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    .toggle-dark {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      z-index: 100;
+    }
+
+    body.dark-mode .toggle-dark {
+      background: #1a1a19;
+      color: #ffc857;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .kpi-card {
+      background: white;
+      border-radius: 8px;
+      padding: 1.25rem;
+      border: 1px solid #e1e0d9;
+      text-align: center;
+    }
+
+    body.dark-mode .kpi-card {
+      background: #1a1a19;
+      border-color: #2c2c2a;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: #898781;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .kpi-value {
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+      color: #0F6E56;
+    }
+
+    .kpi-value.positive {
+      color: #185FA5;
+    }
+
+    .kpi-value.warning {
+      color: #993C1D;
+    }
+
+    body.dark-mode .kpi-value {
+      color: #5DCAA5;
+    }
+
+    body.dark-mode .kpi-value.positive {
+      color: #85B7EB;
+    }
+
+    body.dark-mode .kpi-value.warning {
+      color: #F0997B;
+    }
+
+    .kpi-subtitle {
+      font-size: 12px;
+      color: #5F5E5A;
+    }
+
+    body.dark-mode .kpi-subtitle {
+      color: #B4B2A9;
+    }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-container {
+      background: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      border: 1px solid #e1e0d9;
+    }
+
+    body.dark-mode .chart-container {
+      background: #1a1a19;
+      border-color: #2c2c2a;
+    }
+
+    .chart-container h3 {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: #0b0b0b;
+    }
+
+    body.dark-mode .chart-container h3 {
+      color: #ffffff;
+    }
+
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+      height: 300px;
+    }
+
+    .context-section {
+      background: white;
+      border-radius: 8px;
+      padding: 1.5rem;
+      border: 1px solid #e1e0d9;
+      margin-bottom: 2rem;
+    }
+
+    body.dark-mode .context-section {
+      background: #1a1a19;
+      border-color: #2c2c2a;
+    }
+
+    .context-section h3 {
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: #0b0b0b;
+    }
+
+    body.dark-mode .context-section h3 {
+      color: #ffffff;
+    }
+
+    .context-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .context-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .context-item {
+      padding: 1rem;
+      background: #f5f5f4;
+      border-radius: 6px;
+      border-left: 3px solid #1D9E75;
+    }
+
+    body.dark-mode .context-item {
+      background: #2c2c2a;
+      border-left-color: #5DCAA5;
+    }
+
+    .context-item strong {
+      display: block;
+      font-size: 13px;
+      color: #0b0b0b;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    body.dark-mode .context-item strong {
+      color: #ffffff;
+    }
+
+    .context-item p {
+      font-size: 13px;
+      color: #5F5E5A;
+      margin: 0;
+    }
+
+    body.dark-mode .context-item p {
+      color: #B4B2A9;
+    }
+
+    .warning-box {
+      background: #FAEEDA;
+      border-left: 4px solid #BA7517;
+      padding: 1rem;
+      border-radius: 6px;
+      margin-top: 1rem;
+      font-size: 13px;
+      color: #5F5E5A;
+    }
+
+    body.dark-mode .warning-box {
+      background: rgba(186, 117, 23, 0.15);
+      border-left-color: #EF9F27;
+      color: #EF9F27;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 12px;
+      color: #898781;
+      border-top: 1px solid #e1e0d9;
+      margin-top: 3rem;
+    }
+
+    body.dark-mode footer {
+      border-top-color: #2c2c2a;
+      color: #888780;
+    }
+
+    a {
+      color: #185FA5;
+      text-decoration: none;
+    }
+
+    body.dark-mode a {
+      color: #85B7EB;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <button class="toggle-dark" id="darkModeToggle" title="Alternar modo escuro">🌙</button>
+
+  <header>
+    <h1>💰 Preços de Carros Zero km — Brasil 2026</h1>
+    <p>Primeira queda em 6 anos: o "efeito China" no mercado automotivo brasileiro</p>
+  </header>
+
+  <div class="container">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Queda real (transação)</div>
+        <div class="kpi-value">-3,5%</div>
+        <div class="kpi-subtitle">R$ 157.700 → R$ 152.100</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Queda real (tabela)</div>
+        <div class="kpi-value">-1,5%</div>
+        <div class="kpi-subtitle">R$ 172.500 → R$ 170.000</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Margem de desconto</div>
+        <div class="kpi-value positive">R$ 17.900</div>
+        <div class="kpi-subtitle">Gap tabela vs. balcão</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Anos de alta</div>
+        <div class="kpi-value positive">6</div>
+        <div class="kpi-subtitle">2020-2025 (pós-pandemia)</div>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <div class="chart-container">
+        <h3>📈 Trajetória: preço de tabela 2020-2026</h3>
+        <div class="chart-wrapper">
+          <canvas id="serieHistorica" role="img" aria-label="Série histórica de preços de tabela de carros zero km de 2020 a 2026">
+            Dados: 2020: R$ 131.083, 2021: R$ 153.422, 2022: R$ 163.968, 2023: R$ 168.624, 2024: R$ 171.683, 2025: R$ 172.538, 2026: R$ 170.000
+          </canvas>
+        </div>
+      </div>
+
+      <div class="chart-container">
+        <h3>🎯 Diferença: tabela vs. transação em 2026</h3>
+        <div class="chart-wrapper">
+          <canvas id="tabelaVsTransacao" role="img" aria-label="Comparação de preço médio de tabela versus preço de transação em 2026">
+            Tabela: R$ 170.000, Transação: R$ 152.100, Desconto: R$ 17.900
+          </canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="context-section">
+      <h3>🚗 Por que caiu? O "efeito China"</h3>
+      <div class="context-grid">
+        <div class="context-item">
+          <strong>Competição direta</strong>
+          <p>BYD, GWM, Geely e Omoda ampliaram presença no Brasil. BYD fabricou 4 milhões de carros em 2025 apenas — escala que reduz drasticamente custos.</p>
+        </div>
+        <div class="context-item">
+          <strong>Forçaram descontos</strong>
+          <p>Montadoras tradicionais responderam com campanhas promocionais e maiores bônus nas concessionárias. Preço de tabela subiu só 1,4%, bem abaixo da inflação (3,18%).</p>
+        </div>
+        <div class="context-item">
+          <strong>Dominam segmentos</strong>
+          <p>7 dos 10 elétricos mais vendidos no Brasil em H1 2026 são chinesas. BYD Dolphin Mini está entre os top 10 carros mais vendidos do país.</p>
+        </div>
+        <div class="context-item">
+          <strong>Estratégia de mercado</strong>
+          <p>Com demanda aquecida em ritmo menor na China, marcas asiáticas priorizam penetração no Brasil via preços competitivos. Brasil foi maior importador de autos chineses em H1 2026 (US$ 5,2 bi).</p>
+        </div>
+      </div>
+
+      <div class="warning-box">
+        <strong>⚠️ Contexto: ainda longe da realidade dos brasileiros</strong>
+        <p style="margin-top: 0.5rem;">Apesar da queda, R$ 152 mil está 28% acima do preço pré-pandemia (2020: R$ 118.715). Renda estagnada + juros elevados ainda limitam acesso ao carro novo para a maioria dos brasileiros.</p>
+      </div>
+    </div>
+
+    <footer>
+      <p>
+        Fonte: <a href="https://www.g1.globo.com/" target="_blank">G1</a> / 
+        <a href="#" target="_blank">Bright Consulting</a> — 
+        Dashboard atualizado: julho de 2026 | 
+        <a href="https://github.com" target="_blank">Versionado no GitHub</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script>
+    // Dark mode toggle
+    const toggle = document.getElementById('darkModeToggle');
+    const isDarkMode = localStorage.getItem('darkMode') === 'true';
+    if (isDarkMode) {
+      document.body.classList.add('dark-mode');
+      toggle.textContent = '☀️';
+    }
+
+    toggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const newDarkMode = document.body.classList.contains('dark-mode');
+      localStorage.setItem('darkMode', newDarkMode);
+      toggle.textContent = newDarkMode ? '☀️' : '🌙';
+      location.reload();
+    });
+
+    // Chart configuration
+    const isDark = document.body.classList.contains('dark-mode');
+    const textColor = isDark ? '#ffffff' : '#1a1a19';
+    const textMuted = isDark ? '#888780' : '#898781';
+    const borderColor = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(11,11,11,0.1)';
+    const surfaceColor = isDark ? '#2c2c2a' : '#f5f5f4';
+
+    // Chart 1: Série histórica
+    new Chart(document.getElementById('serieHistorica'), {
+      type: 'line',
+      data: {
+        labels: ['2020', '2021', '2022', '2023', '2024', '2025', '2026'],
+        datasets: [{
+          label: 'Preço de tabela (deflacionado)',
+          data: [131083, 153422, 163968, 168624, 171683, 172538, 170000],
+          borderColor: isDark ? '#85B7EB' : '#378ADD',
+          backgroundColor: isDark ? 'rgba(55, 138, 221, 0.08)' : 'rgba(55, 138, 221, 0.08)',
+          fill: true,
+          tension: 0.4,
+          borderWidth: 2,
+          pointRadius: 5,
+          pointBackgroundColor: isDark ? '#85B7EB' : '#378ADD',
+          pointBorderColor: isDark ? '#042C53' : '#185FA5',
+          pointBorderWidth: 2,
+          pointHoverRadius: 7
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: isDark ? '#0f0f0e' : '#ffffff',
+            titleColor: isDark ? '#ffffff' : '#1a1a19',
+            bodyColor: isDark ? '#C3C2B7' : '#5F5E5A',
+            borderColor: borderColor,
+            borderWidth: 0.5,
+            padding: 12,
+            displayColors: false,
+            callbacks: {
+              label: (ctx) => {
+                const value = ctx.parsed.y;
+                return 'R$ ' + value.toLocaleString('pt-BR', {maximumFractionDigits: 0});
+              },
+              afterLabel: (ctx) => {
+                if (ctx.dataIndex === 0) return '';
+                const current = ctx.parsed.y;
+                const previous = ctx.dataset.data[ctx.dataIndex - 1];
+                const change = ((current - previous) / previous * 100).toFixed(1);
+                return change > 0 ? `+${change}%` : `${change}%`;
+              }
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: false,
+            min: 120000,
+            max: 180000,
+            ticks: {
+              color: textMuted,
+              callback: (v) => 'R$ ' + (v/1000).toFixed(0) + 'k',
+              font: { size: 11 }
+            },
+            grid: { color: borderColor, drawBorder: false }
+          },
+          x: {
+            ticks: { color: textMuted, font: { size: 11 } },
+            grid: { display: false, drawBorder: false }
+          }
+        }
+      }
+    });
+
+    // Chart 2: Tabela vs Transação
+    new Chart(document.getElementById('tabelaVsTransacao'), {
+      type: 'bar',
+      data: {
+        labels: ['Preço de tabela', 'Preço de transação', 'Margem de desconto'],
+        datasets: [{
+          label: 'Valores em reais',
+          data: [170000, 152100, 17900],
+          backgroundColor: [
+            isDark ? '#85B7EB' : '#378ADD',
+            isDark ? '#97C459' : '#639922',
+            isDark ? '#F0997B' : '#D85A30'
+          ],
+          borderRadius: 4,
+          borderSkipped: false,
+          borderWidth: 0
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: isDark ? '#0f0f0e' : '#ffffff',
+            titleColor: isDark ? '#ffffff' : '#1a1a19',
+            bodyColor: isDark ? '#C3C2B7' : '#5F5E5A',
+            borderColor: borderColor,
+            borderWidth: 0.5,
+            padding: 12,
+            displayColors: false,
+            callbacks: {
+              label: (ctx) => {
+                const value = ctx.parsed.x;
+                return 'R$ ' + value.toLocaleString('pt-BR', {maximumFractionDigits: 0});
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            ticks: { 
+              color: textMuted,
+              callback: (v) => 'R$ ' + (v/1000).toFixed(0) + 'k',
+              font: { size: 11 }
+            },
+            grid: { color: borderColor, drawBorder: false }
+          },
+          y: {
+            ticks: { color: textMuted, font: { size: 11 } },
+            grid: { display: false, drawBorder: false }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+{
+  "metadata": {
+    "titulo": "Preços de carros zero km no Brasil 2020-2026",
+    "fonte": "Consultoria Bright Consulting",
+    "data_coleta": "2026-07-30",
+    "moeda": "BRL",
+    "notas": "Valores deflacionados pela inflação oficial (IPCA). Preço de transação = valor efetivamente pago na concessionária."
+  },
+  "serie_historica": {
+    "tabela_deflacionada": [
+      {
+        "ano": 2020,
+        "valor": 131083,
+        "inflacao_acumulada": 0.088,
+        "contexto": "Pós-pandemia, escassez de chips iniciada"
+      },
+      {
+        "ano": 2021,
+        "valor": 153422,
+        "inflacao_acumulada": 0.170,
+        "contexto": "Pico de crise de semicondutores"
+      },
+      {
+        "ano": 2022,
+        "valor": 163968,
+        "inflacao_acumulada": 0.069,
+        "contexto": "Crise continua, oferta limitada"
+      },
+      {
+        "ano": 2023,
+        "valor": 168624,
+        "inflacao_acumulada": 0.028,
+        "contexto": "Normalização gradual, preços ainda altos"
+      },
+      {
+        "ano": 2024,
+        "valor": 171683,
+        "inflacao_acumulada": 0.018,
+        "contexto": "Plateau de preços, domínio de tradicionais"
+      },
+      {
+        "ano": 2025,
+        "valor": 172538,
+        "inflacao_acumulada": 0.005,
+        "contexto": "Pico: último ano de alta antes da reversão"
+      },
+      {
+        "ano": 2026,
+        "valor": 170000,
+        "inflacao_acumulada": -0.015,
+        "contexto": "Primeira queda em 6 anos, entrada de chinesas"
+      }
+    ]
+  },
+  "precos_transacao_2025_vs_2026": {
+    "2025": {
+      "valor": 157700,
+      "descricao": "Preço médio efetivamente pago no balcão"
+    },
+    "2026": {
+      "valor": 152100,
+      "descricao": "Preço médio efetivamente pago no balcão"
+    },
+    "variacao": {
+      "nominal": -5600,
+      "percentual": -3.5,
+      "real": -3.5
+    }
+  },
+  "margem_desconto_2026": {
+    "preco_tabela": 170000,
+    "preco_transacao": 152100,
+    "gap_desconto": 17900,
+    "percentual_desconto": 10.5,
+    "interpretacao": "Montadoras deixaram margem para revendedores oferecerem descontos e escoar estoques"
+  },
+  "analise_competitiva": {
+    "marcas_chinesas": [
+      {
+        "marca": "BYD",
+        "producao_2025": 4000000,
+        "modelos_br": [
+          "BYD Song",
+          "BYD King",
+          "BYD Dolphin Mini (top 10 vendidos)"
+        ],
+        "estrategia": "Escala massiva + preços competitivos"
+      },
+      {
+        "marca": "GWM",
+        "producao_2025": null,
+        "modelos_br": [
+          "Haval H6"
+        ],
+        "estrategia": "Segmento de SUV com preço agressivo"
+      },
+      {
+        "marca": "Geely",
+        "producao_2025": null,
+        "modelos_br": [
+          "EX2"
+        ],
+        "estrategia": "Entrada em segmento compacto"
+      },
+      {
+        "marca": "Omoda & Jaecoo",
+        "producao_2025": null,
+        "modelos_br": [
+          "Híbridos e elétricos"
+        ],
+        "estrategia": "Foco em powertrains modernos"
+      }
+    ],
+    "market_share_h1_2026": {
+      "eletricos_chinesas": "7 dos 10 mais vendidos",
+      "hibridos_chinesas": "Dominam segmento",
+      "importacoes_chi": "US$ 5,2 bi (Brasil = maior importador de autos chineses)"
+    }
+  },
+  "contexto_macro": {
+    "causa_principal": "Entrada de montadoras chinesas forçou concorrência por preço",
+    "resposta_tradicionais": "Ampliação de descontos, campanhas promocionais, redução de margens",
+    "inflacao_2026": 0.0318,
+    "reajuste_preco_tabela": 0.014,
+    "conclusao": "Primeira vez em 6 anos que aumento de preço fica abaixo da inflação"
+  },
+  "restricoes_acesso": {
+    "preco_medio_2026": 152100,
+    "preco_medio_2020": 118715,
+    "diferenca_percentual": 0.28,
+    "limitadores": [
+      "Renda estagnada",
+      "Juros elevados no crédito veicular",
+      "Renda disponível limitada para maioria dos brasileiros"
+    ]
+  },
+  "projecoes": {
+    "tendencia": "Competição continuará intensa",
+    "fatores": [
+      "Expansão de produção local das novas fabricantes",
+      "Aumento de importações chinesas",
+      "Chegada de novas marcas no mercado brasileiro"
+    ]
+  }
+}
